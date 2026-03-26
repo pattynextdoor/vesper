@@ -1,7 +1,7 @@
 # ╔════════════════════════════════════════════════════════════════╗
-# ║  VESPER — Option B: Full Astrolabe                            ║
+# ║  VESPER — Option A: Unhinged Celestial Instrument             ║
 # ║  A Starship prompt config with esoteric/divine machinery      ║
-# ║  aesthetic. Full box-drawing frame, alchemical git symbols.    ║
+# ║  aesthetic. Ornate schematic framing, alchemical git symbols.  ║
 # ╚════════════════════════════════════════════════════════════════╝
 
 # ──────────────────────────────────────────────────────────────────
@@ -12,6 +12,21 @@ palette = 'vesper'
 add_newline = true
 command_timeout = 1000
 
+# ──────────────────────────────────────────────────────────────────
+# Format String (must be before any [section] headers — TOML scoping)
+# ──────────────────────────────────────────────────────────────────
+# Line 1: ornate left schematic + right diagnostics
+# Line 2: prompt character
+#
+# Target:
+#   ⏣─⊶━━⊱ ~/dev/project ⊰━━⊷─◈─⊶━━⊱ main ☉ ⊰━━⊷─⏣    ⟐ 3s ·  v20 · 14:32
+#   ⊕
+
+format = "[⏣─⊶━━⊱ ](fg:frame)$directory[⊰━━⊷](fg:frame)$git_branch$git_status[─⏣](fg:frame)$fill$cmd_duration$nodejs$python$rust$golang$docker_context$time\n$character"
+
+# ──────────────────────────────────────────────────────────────────
+# Color Palette
+# ──────────────────────────────────────────────────────────────────
 [palettes.vesper]
 gold = "#D4A017"
 amber = "#FFBF00"
@@ -24,55 +39,20 @@ silver = "#C0C0C0"
 dim_silver = "#808080"
 violet = "#9370DB"
 deep_blue = "#1a1a3e"
-frame = "#8B7536"
-frame_dim = "#5C4D24"
+frame = "#B8963E"
+frame_dim = "#8B7536"
 
-# ──────────────────────────────────────────────────────────────────
-# Format String
-# ──────────────────────────────────────────────────────────────────
-# Line 1: top of box frame with directory + git
-# Line 2: bottom of box frame (filled)
-# Line 3: prompt character + right diagnostics
-#
-# Target:
-#   ╔═⊶⟐⊷══⊱ ~/dev/project ⊰══◈══⊱ main ☉ ⊰══⊶⟐⊷═══════════════╗
-#   ╚═⊶⟐⊷══════════════════════════════════════════════════════════╝
-#   ⊕                                                    ⟐ 3s ·  v20 · 14:32
-
-format = """[╔═⊶⟐⊷══⊱ ](fg:frame)\
-$directory\
-$git_branch\
-$git_status\
-[⊶⟐⊷](fg:frame)\
-$fill\
-[╗](fg:frame)\
-\n[╚═⊶⟐⊷](fg:frame)\
-$fill\
-[⊶⟐⊷═══╝](fg:frame)\
-\n$character"""
-
-right_format = """$cmd_duration\
-$nodejs\
-$python\
-$rust\
-$golang\
-$docker_context\
-$time"""
+[fill]
+symbol = ' '
 
 # ──────────────────────────────────────────────────────────────────
 # Character Module
 # ──────────────────────────────────────────────────────────────────
 [character]
+format = ' $symbol '
 success_symbol = '[⊕](bold fg:gold)'
 error_symbol = '[⊗](bold fg:crimson)'
 vimcmd_symbol = '[⊘](bold fg:violet)'
-
-# ──────────────────────────────────────────────────────────────────
-# Fill Module (box-drawing frame filler)
-# ──────────────────────────────────────────────────────────────────
-[fill]
-symbol = '═'
-style = 'fg:frame_dim'
 
 # ──────────────────────────────────────────────────────────────────
 # Directory Module
@@ -94,27 +74,27 @@ read_only_style = 'fg:crimson'
 # git_branch includes its own leading frame connector so the ornate
 # separator only appears inside git repos.
 [git_branch]
-format = '[══◈══⊱ ](fg:frame)[$symbol$branch]($style)[ ](fg:frame)'
-symbol = ' '
+format = '[─◈─⊶━━⊱ ](fg:frame)[$symbol$branch]($style) '
+symbol = ''
 style = 'bold fg:emerald'
 truncation_length = 30
 truncation_symbol = '…'
 
 [git_status]
-format = '([$all_status$ahead_behind]($style)[⊰══](fg:frame))'
+format = '([$all_status$ahead_behind]($style)[⊰━━⊷](fg:frame))'
 style = 'fg:copper'
 conflicted = '[⊗](fg:amber)'
-ahead = '⇡${count}'
-behind = '⇣${count}'
-diverged = '⇡${ahead_count}⇣${behind_count}'
-up_to_date = '[☉](fg:bright_gold)'
-untracked = '[✦](fg:violet)${count}'
-stashed = '[⊞](fg:dim_silver)${count}'
-modified = '[☿](fg:copper)${count}'
-staged = '[◈](fg:emerald)${count}'
-renamed = '[»](fg:copper)${count}'
-deleted = '[🜂](fg:crimson)${count}'
-typechanged = '[~](fg:copper)'
+ahead = '⇡'
+behind = '⇣'
+diverged = '⇡⇣'
+up_to_date = '[⊛](fg:bright_gold)'
+untracked = '[⊙](fg:violet)'
+stashed = '[⊞](fg:dim_silver)'
+modified = '[⊘](fg:copper)'
+staged = '[⊕](fg:emerald)'
+renamed = '[»](fg:copper)'
+deleted = '[⊖](fg:crimson)'
+typechanged = '[⊘](fg:copper)'
 
 # ──────────────────────────────────────────────────────────────────
 # Right-Format Diagnostic Modules

@@ -5,9 +5,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET="$HOME/.config/starship.toml"
 
 usage() {
-    echo "Usage: $0 [a|b|restore]"
-    echo "  a       - Install Option A (Unhinged Celestial Instrument)"
-    echo "  b       - Install Option B (Full Astrolabe)"
+    echo "Usage: $0 [install|restore]"
+    echo "  install - Install Vesper prompt"
     echo "  restore - Restore original starship.toml from backup"
     exit 1
 }
@@ -21,8 +20,7 @@ if [[ -f "$TARGET" && ! -f "$TARGET.vesper-backup" ]]; then
 fi
 
 case "$1" in
-    a) cp "$SCRIPT_DIR/option-a.toml" "$TARGET" && echo "Installed Option A (Unhinged Celestial Instrument)" ;;
-    b) cp "$SCRIPT_DIR/option-b.toml" "$TARGET" && echo "Installed Option B (Full Astrolabe)" ;;
+    install) cp "$SCRIPT_DIR/starship.toml" "$TARGET" && echo "Installed Vesper" ;;
     restore)
         if [[ -f "$TARGET.vesper-backup" ]]; then
             cp "$TARGET.vesper-backup" "$TARGET"
