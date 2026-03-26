@@ -106,6 +106,23 @@ Your original config is backed up to `~/.config/starship.toml.vesper-backup` on 
 | Accents | Violet | `#9370DB` |
 | Frame | Antique gold | `#B8963E` |
 
+## Transient Prompt
+
+Vesper includes a transient prompt that collapses previous prompts to just `⊕ command` (or `⊗ command` for failures) as you work. This keeps your scrollback clean while the current prompt stays full.
+
+Requires sourcing `vesper.zsh` after Starship init in your `.zshrc`:
+
+```bash
+eval "$(starship init zsh)"
+source /path/to/vesper/vesper.zsh
+```
+
+To disable:
+
+```bash
+export VESPER_TRANSIENT=0
+```
+
 ## Customization
 
 Vesper is a single `starship.toml` file. Edit `~/.config/starship.toml` directly or modify `starship.toml` in this repo and re-run `./install.sh install`.
