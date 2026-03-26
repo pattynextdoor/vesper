@@ -7,7 +7,10 @@
 # ──────────────────────────────────────────────────────────────────
 # Color Palette
 # ──────────────────────────────────────────────────────────────────
+"$schema" = 'https://starship.rs/config-schema.json'
 palette = 'vesper'
+add_newline = true
+command_timeout = 1000
 
 [palettes.vesper]
 gold = "#D4A017"
