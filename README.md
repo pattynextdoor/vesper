@@ -13,8 +13,9 @@
 
 ---
 
-<!-- TODO: Replace with actual screenshot -->
-<!-- ![Vesper prompt screenshot](screenshot.png) -->
+<p align="center">
+  <img src="screenshot.png" alt="Vesper prompt in action" width="800">
+</p>
 
 ## Features
 
